@@ -202,6 +202,7 @@ body::before{
 }
 
 .hint{margin:11px 4px 0; font-size:13px; color:var(--muted); min-height:20px; transition:color .2s}
+.note{margin:7px 4px 0; font-size:11.5px; line-height:1.75; color:var(--muted-2)}
 .hint.err{color:var(--err)}
 .hint.ok{color:var(--ok)}
 .hint.warn{color:var(--warn)}
