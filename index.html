@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سحب — حمّل الفيديوهات</title>
+<meta name="theme-color" content="#0b0b0d">
+<meta name="description" content="الصق لينك الفيديو وهاته على تليفونك. تيك توك، إكس، إنستجرام، ولينكات مباشرة.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="سحب">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<main class="shell">
+
+  <header class="hero">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3.5v10.5"/>
+        <path d="M7.8 10.2 12 14.4l4.2-4.2"/>
+        <path d="M4.5 17.5v1.2A1.8 1.8 0 0 0 6.3 20.5h11.4a1.8 1.8 0 0 0 1.8-1.8v-1.2"/>
+      </svg>
+    </div>
+    <h1>سحب</h1>
+    <p class="tag">الصق لينك الفيديو، وهاته على تليفونك.</p>
+  </header>
+
+  <section class="card paste" id="pasteCard">
+    <label class="lbl" for="url">لينك الفيديو</label>
+    <div class="field">
+      <input id="url" type="url" inputmode="url" dir="ltr" autocomplete="off"
+             autocapitalize="off" spellcheck="false" placeholder="https://…"
+             aria-describedby="hint">
+      <button id="pasteBtn" class="ghost" type="button" aria-label="الصق من الحافظة">الصق</button>
+    </div>
+    <div class="rail" id="rail" aria-hidden="true"><i></i></div>
+    <button id="goBtn" class="primary" type="button">
+      <span class="spinner" aria-hidden="true"></span>
+      <span class="label">هات الفيديو</span>
+    </button>
+    <p id="hint" class="hint" role="status" aria-live="polite">تيك توك، إكس (تويتر)، إنستجرام، وأي لينك ملف مباشر.</p>
+  </section>
+
+  <section id="result" class="card result" hidden aria-live="polite"></section>
+
+  <section class="card sources">
+    <h2>المنصات</h2>
+    <ul class="plist">
+      <li data-ok="1"><span class="dot"></span><b>تيك توك</b><em>شغال</em></li>
+      <li data-ok="1"><span class="dot"></span><b>إكس / تويتر</b><em>شغال</em></li>
+      <li data-ok="1"><span class="dot"></span><b>إنستجرام (عام)</b><em>شغال</em></li>
+      <li data-ok="1"><span class="dot"></span><b>لينك ملف مباشر</b><em>شغال</em></li>
+      <li data-ok="2"><span class="dot"></span><b>فيسبوك / ريديت</b><em>بيجرّب</em></li>
+      <li data-ok="0"><span class="dot"></span><b>يوتيوب</b><em>مش شغال</em></li>
+    </ul>
+    <details>
+      <summary>ليه يوتيوب مش شغال؟</summary>
+      <p>يوتيوب بقت تطلب تسجيل دخول لأي طلب تحميل جاي من بره، وبتقفل السيرفرات اللي بتحاول. أي موقع بيقولك بيحمّل من يوتيوب من غير تسجيل دخول، غالبًا بيقفل بعد فترة قصيرة.</p>
+    </details>
+    <details>
+      <summary>الحسابات الخاصة؟</summary>
+      <p>إنستجرام الخاص ما بيتحمّلش. لازم البوست يكون عام. ولو البوست فيه أكتر من فيديو (ألبوم)، هتلاقي كل ملف لوحده.</p>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <p>بيشتغل على النت من غير أي تسجيل دخول. الملفات بتيجي من سيرفرات المنصة نفسها.</p>
+  </footer>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
