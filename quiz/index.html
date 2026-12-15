@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<title>مراجعة الباثولوجي العملي — 40 سؤال</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#ffffff; --ink:#1e2933; --muted:#6b7280; --line:#e6e2d9;
+    --accent:#0f766e; --accent-soft:#e7f3f1;
+    --ok:#0f766e; --ok-bg:#eaf6f3; --ok-line:#b9e0d8;
+    --bad:#b42318; --bad-bg:#fdeceb; --bad-line:#f3c6c2;
+    --radius:16px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, "SF Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+    font-size:16px; line-height:1.6;
+    -webkit-text-size-adjust:100%;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:600px; margin:0 auto; padding:0 16px 48px}
+
+  header{position:sticky; top:0; z-index:10; background:rgba(246,244,239,.95);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line); padding:10px 0 0}
+  header .wrap{padding-bottom:0}
+  .topline{display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:8px}
+  .brand{font-size:13px; color:var(--muted); letter-spacing:.2px}
+  .stats{display:flex; align-items:center; gap:8px; font-size:13px}
+  .chip{background:var(--card); border:1px solid var(--line); border-radius:999px; padding:3px 10px; font-variant-numeric:tabular-nums; color:var(--ink)}
+  .chip b{color:var(--accent); font-weight:600}
+  .bar{height:3px; background:#e8e4db; border-radius:999px; overflow:hidden; margin-bottom:2px}
+  .bar > i{display:block; height:100%; width:0; background:var(--accent); transition:width .35s ease}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px 18px; margin-top:16px; box-shadow:0 1px 2px rgba(30,41,51,.04)}
+  .qmeta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px}
+  .qnum{font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums}
+  .tag{font-size:11px; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:3px 10px; white-space:nowrap}
+  .stem{direction:ltr; text-align:left; font-size:17px; line-height:1.5; font-weight:600;
+    color:var(--ink); margin:0 0 16px; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif}
+
+  .opts{display:flex; flex-direction:column; gap:9px}
+  .opt{
+    direction:ltr; text-align:left; width:100%;
+    background:#fbfaf7; border:1.5px solid var(--line); border-radius:12px;
+    padding:13px 14px; font-size:15px; line-height:1.45; color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display:flex; align-items:flex-start; gap:10px; cursor:pointer;
+    transition:background .15s ease, border-color .15s ease, opacity .2s ease;
+  }
+  .opt:active{transform:scale(.995)}
+  .opt .k{flex:0 0 auto; width:22px; height:22px; border-radius:6px; background:#eeeae1; color:#6b7280;
+    font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px}
+  .opt .t{flex:1}
+  .opt.correct{background:var(--ok-bg); border-color:var(--ok); }
+  .opt.correct .k{background:var(--ok); color:#fff}
+  .opt.wrong{background:var(--bad-bg); border-color:var(--bad)}
+  .opt.wrong .k{background:var(--bad); color:#fff}
+  .opt.dim{opacity:.5}
+  .opt:disabled{cursor:default}
+
+  .fb{margin-top:16px; border-radius:12px; padding:14px; border:1px solid; animation:fade .25s ease}
+  @keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+  .fb.ok{background:var(--ok-bg); border-color:var(--ok-line)}
+  .fb.bad{background:var(--bad-bg); border-color:var(--bad-line)}
+  .fb .verdict{font-size:15px; font-weight:700; margin-bottom:6px}
+  .fb.ok .verdict{color:var(--ok)}
+  .fb.bad .verdict{color:var(--bad)}
+  .fb p{margin:0 0 8px; font-size:14.5px; line-height:1.7}
+  .fb p:last-child{margin-bottom:0}
+  .fb .en{direction:ltr; text-align:left; display:inline; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight:600}
+  .fb .lbl{color:var(--muted); font-size:12.5px; display:block; margin-bottom:2px}
+
+  .btn{
+    display:block; width:100%; margin-top:14px; border:0; border-radius:12px;
+    background:var(--accent); color:#fff; font-size:16px; font-weight:600;
+    padding:14px; cursor:pointer; font-family:inherit;
+  }
+  .btn:active{opacity:.9}
+  .btn.ghost{background:transparent; color:var(--accent); border:1.5px solid var(--accent)}
+
+  /* intro + end */
+  .hero{margin-top:22px}
+  .hero h1{font-size:22px; margin:0 0 6px; font-weight:700}
+  .hero .sub{color:var(--muted); font-size:14px; margin:0 0 4px}
+  .hero ul{margin:14px 0 0; padding-inline-start:18px; color:var(--muted); font-size:13.5px; line-height:1.8}
+  .scorebox{text-align:center; padding:8px 0 4px}
+  .scorebox .big{font-size:44px; font-weight:700; color:var(--accent); line-height:1.1; font-variant-numeric:tabular-nums}
+  .scorebox .of{color:var(--muted); font-size:14px; margin-top:2px}
+  .scorebox .pct{font-size:15px; margin-top:8px; color:var(--ink)}
+  .review{margin-top:6px}
+  .review h2{font-size:15px; margin:22px 0 10px; color:var(--muted); font-weight:600}
+  .ritem{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px}
+  .ritem .rq{direction:ltr; text-align:left; font-weight:600; font-size:14.5px; line-height:1.45; margin-bottom:10px;
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif}
+  .ritem .row{font-size:13.5px; margin-bottom:6px}
+  .ritem .row .en{direction:ltr; display:inline-block; text-align:left; font-weight:600;
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif}
+  .ritem .yours{color:var(--bad)}
+  .ritem .right{color:var(--ok)}
+  .ritem .exp{font-size:13.5px; color:#3b4652; line-height:1.7; margin-top:8px; padding-top:8px; border-top:1px dashed var(--line)}
+  .good{text-align:center; color:var(--muted); font-size:14px; margin:18px 0}
+  .hidden{display:none}
+  footer{text-align:center; color:#a8a29a; font-size:11.5px; margin-top:26px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topline">
+      <div class="brand">Practical Pathology · 2nd Class</div>
+      <div class="stats">
+        <span class="chip" id="prog">0/40</span>
+        <span class="chip">صح <b id="score">0</b></span>
+      </div>
+    </div>
+    <div class="bar"><i id="barfill"></i></div>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+<footer>Dr Ahmed Antar — Practical Pathology Revision · quiz for study</footer>
+
+<script>
+const QS = [];
+QS.push(
+{n:1, topic:"تعريفات أساسية", stem:"The smallest unit of a living body is the:", opts:[
+ {t:"Cell", ok:true, why:"الـ Cell هي أصغر وحدة في الجسم الحي، وده أول تعريف في الملخص."},
+ {t:"Tissue", ok:false, why:"الـ Tissue مش أصغر وحدة، دي كتلة كبيرة من خلايا متشابهة بتعمل وظيفة معينة."},
+ {t:"Organ", ok:false, why:"الـ Organ أكبر من كده، وبيتكوّن من أنسجة مختلفة."},
+ {t:"Nucleus", ok:false, why:"الـ Nucleus جزء جوه الخلية نفسها، مش وحدة مستقلة بتبني الجسم."}]},
+
+{n:2, topic:"تعريفات أساسية", stem:"A large mass of similar cells that make up a part of an organism and perform a specific function is called:", opts:[
+ {t:"Tissue", ok:true, why:"ده تعريف الـ Tissue بالحرف: كتلة كبيرة من خلايا متشابهة، جزء من الكائن الحي، وبتعمل وظيفة معينة."},
+ {t:"Organ", ok:false, why:"الـ Organ مش خلايا متشابهة، هو بيتكوّن من أنسجة مختلفة (different tissues)."},
+ {t:"Cell", ok:false, why:"الـ Cell وحدة واحدة صغيرة، مش كتلة كبيرة."},
+ {t:"Lesion", ok:false, why:"الـ Lesion تغيّر مرضي في النسيج، مش تعريف النسيج نفسه."}]},
+
+{n:3, topic:"تعريفات أساسية", stem:"Which of the following is NOT one of the four basic tissues of the body?", opts:[
+ {t:"Epithelium", ok:false, why:"دي واحدة من الأربعة اللي في الملخص."},
+ {t:"Muscle", ok:false, why:"دي واحدة من الأربعة."},
+ {t:"Nervous tissue", ok:false, why:"دي واحدة من الأربعة."},
+ {t:"Adipose tissue", ok:true, why:"الأنسجة الأربعة هي: Epithelium، Muscle، Connective tissue، Nervous tissue. الـ Adipose tissue مش واحدة منهم، هي نوع تابع للـ connective tissue."}]},
+
+{n:4, topic:"جمع العينات", stem:"A specimen obtained during life, either by open surgery or via endoscopy, is called:", opts:[
+ {t:"Biopsy", ok:true, why:"الـ Biopsy هي العينة اللي بتتاخد في حياة المريض، سواء open surgery أو endoscopy."},
+ {t:"Autopsy", ok:false, why:"الـ Autopsy بتتاخد من الجسم بعد الوفاة (after death)."},
+ {t:"Curettage", ok:false, why:"الـ Curettage إجراء كشط لبطانة الرحم، مش الاسم العام للعينة في الحياة."},
+ {t:"Frozen section", ok:false, why:"الـ Frozen section طريقة تقطيع بالتبريد، مش مصدر العينة."}]},
+
+{n:5, topic:"جمع العينات", stem:"A specimen obtained from the body after death is called:", opts:[
+ {t:"Autopsy", ok:true, why:"الـ Autopsy هي العينة اللي بتتاخد بعد الوفاة."},
+ {t:"Biopsy", ok:false, why:"الـ Biopsy بتتاخد في حياة المريض."},
+ {t:"Smear", ok:false, why:"الـ Smear مسحة خلايا للفحص الـ cytological، مش عينة بعد الوفاة."},
+ {t:"Block", ok:false, why:"الـ Block هو قالب الـ embedding اللي بيتحط فيه النسيج، مش مصدر العينة."}]},
+
+{n:6, topic:"جمع العينات", stem:"Which of the following is NOT a correct consideration during collection of specimens?", opts:[
+ {t:"Collect the sample as quickly as possible after death", ok:false, why:"ده شرط صح في الملخص، عشان تتجنب الـ post mortem changes."},
+ {t:"Use a sharp scalpel or knife to avoid tearing of tissues", ok:false, why:"ده شرط صح، السكينة الحادة بتمنع تمزق الأنسجة."},
+ {t:"Include part of the lesion with adjacent normal tissue", ok:false, why:"ده شرط صح، عشان تعرف تعرّف الـ organ."},
+ {t:"Squeeze and crush the tissue to remove excess blood", ok:true, why:"الملخص بيقول تجمع العينة من غير crushing ولا squeezing خالص، فالـ squeezing غلط."}]},
+
+{n:7, topic:"جمع العينات", stem:"Which of the following is NOT one of the three approved patient identifiers?", opts:[
+ {t:"The patient identification band", ok:false, why:"ده واحد من الثلاثة."},
+ {t:"The request form / electronic order", ok:false, why:"ده واحد من الثلاثة."},
+ {t:"The specimen label", ok:false, why:"ده واحد من الثلاثة."},
+ {t:"The patient's age", ok:true, why:"الثلاثة approved identifiers هم: ID band، request form/electronic order، specimen label. العمر مش واحد منهم."}]},
+
+{n:8, topic:"أنواع الـ lesions", stem:"Loss of the surface covering epithelium is called:", opts:[
+ {t:"Ulcer", ok:true, why:"الـ Ulcer هو فقدان الـ surface covering epithelium."},
+ {t:"Cavity", ok:false, why:"الـ Cavity مسافة مقفولة (enclosed space) فيها محتوى ومفصولة بجدار."},
+ {t:"Nodule", ok:false, why:"الـ Nodule كتلة صغيرة مستديرة غير منتظمة وواضحة."},
+ {t:"Cyst", ok:false, why:"الـ Cyst مش مذكور في الملخص؛ التعريف المذكور للمسافة المقفولة هو الـ cavity."}]},
+
+{n:9, topic:"أنواع الـ lesions", stem:"An enclosed space filled with a content and separated from the surroundings by a wall is called:", opts:[
+ {t:"Cavity", ok:true, why:"ده تعريف الـ Cavity حرفيًا في الملخص."},
+ {t:"Ulcer", ok:false, why:"الـ Ulcer فقدان الـ epithelium من السطح، مش مسافة مقفولة."},
+ {t:"Nodule", ok:false, why:"الـ Nodule كتلة صغيرة مستديرة، مش مسافة فيها محتوى."},
+ {t:"Abscess", ok:false, why:"الـ Abscess مش موجود في الملخص، وهو تجمع صديدي."}]},
+
+{n:10, topic:"أنواع الـ lesions", stem:"A vital process by which living tissues react to injury is called:", opts:[
+ {t:"Inflammatory lesion", ok:true, why:"الـ Inflammatory lesion في الملخص: vital process بتتفاعل بيها الأنسجة الحية مع الإصابة."},
+ {t:"Congenital lesion", ok:false, why:"الـ Congenital lesion موجودة من الولادة أو قبلها."},
+ {t:"Neoplastic lesion", ok:false, why:"الـ Neoplastic lesion كتلة غير طبيعية من النسيج (tumor)."},
+ {t:"Degenerative lesion", ok:false, why:"مش موجود في الملخص كتعريف."}]}
+);
+QS.push(
+{n:11, topic:"الميكروسكوبات", stem:"Transmission electron microscopy (TEM) and scanning electron microscopy (SEM) are the two types of:", opts:[
+ {t:"Electron microscopy", ok:true, why:"الملخص بيقول إن الـ electron microscopy نوعين: TEM و SEM."},
+ {t:"Light microscopy", ok:false, why:"الـ light microscopy نوع ميكروسكوب مختلف، مش بيتفرّع لـ TEM و SEM."},
+ {t:"Fluorescent microscopy", ok:false, why:"الـ fluorescent microscope نوع مستقل في القائمة، مش TEM/SEM."},
+ {t:"Polarized light microscopy", ok:false, why:"الـ polarized light microscope كذلك نوع مستقل، مش TEM/SEM."}]},
+
+{n:12, topic:"الميكروسكوبات", stem:"Which of the following is NOT one of the types of microscopes used in histopathological diagnosis?", opts:[
+ {t:"Light microscope", ok:false, why:"الـ light microscope مذكور في الملخص."},
+ {t:"Fluorescent microscope", ok:false, why:"مذكور في الملخص."},
+ {t:"Polarized light microscope", ok:false, why:"مذكور في الملخص."},
+ {t:"Ultrasound microscope", ok:true, why:"الملخص ذكر أربعة بس: light و electron و fluorescent و polarized light. الـ ultrasound طريقة تصوير طبية (سونار)، مش ميكروسكوب في التشخيص الهستوباثولوجي."}]},
+
+{n:13, topic:"الـ Fixation", stem:"The method of preserving cells and tissues in life-like conditions is called:", opts:[
+ {t:"Fixation", ok:true, why:"ده تعريف الـ Fixation بالحرف: حفظ الخلايا والأنسجة في حالة life-like."},
+ {t:"Impregnation", ok:false, why:"الـ impregnation هي إزالة الـ clearing agent من النسيج تمامًا."},
+ {t:"Clearing", ok:false, why:"الـ clearing هي إزالة الكحول من النسيج والخلايا."},
+ {t:"Embedding", ok:false, why:"الـ embedding وضع النسيج المشبّع في قالب مع medium بيتصلب."}]},
+
+{n:14, topic:"الـ Fixation", stem:"Most fixatives act by:", opts:[
+ {t:"Denaturing or precipitating proteins", ok:true, why:"الملخص بيقول إن معظم الـ fixatives بتشتغل بـ denaturation أو precipitation للبروتينات."},
+ {t:"Dissolving the tissue lipids", ok:false, why:"ده مش الميكانيزم العام؛ تثبيت الدهون وظيفة خاصة بالـ osmium tetraoxide."},
+ {t:"Removing water from the tissue", ok:false, why:"إزالة الماء دي وظيفة الـ dehydration، مش الـ fixation."},
+ {t:"Hardening the tissue by heating", ok:false, why:"الحرارة مش طريقة تثبيت، وممكن تضر النسيج."}]},
+
+{n:15, topic:"الـ Fixation", stem:"Which of the following is a simple fixative?", opts:[
+ {t:"Formalin", ok:true, why:"الـ formalin واحد من الـ simple fixatives، زي acetone و osmic acid و picric acid."},
+ {t:"Bouin's fluid", ok:false, why:"الـ Bouin's من الـ compound fixatives."},
+ {t:"Carnoy's fluid", ok:false, why:"الـ Carnoy's من الـ compound fixatives."},
+ {t:"Zenker's fluid", ok:false, why:"الـ Zenker's من الـ compound fixatives."}]},
+
+{n:16, topic:"الـ Fixation", stem:"Which of the following is a disadvantage of formalin?", opts:[
+ {t:"Causes shrinkage of collagen", ok:true, why:"من عيوب الـ formalin إنه بيعمل shrinkage للـ collagen، وكمان irritation للجلد والأغشية وبيان الـ formalin pigment في الأنسجة كثيرة الدم."},
+ {t:"Does not over-harden the tissue", ok:false, why:"دي ميزة في الـ formalin، مش عيب."},
+ {t:"Rapid penetration of the tissue", ok:false, why:"دي ميزة كمان."},
+ {t:"Easy to prepare", ok:false, why:"دي ميزة كذلك."}]},
+
+{n:17, topic:"الـ Fixation", stem:"Which fixative is used in electron microscopy but is expensive and penetrates tissue slowly?", opts:[
+ {t:"Glutaraldehyde", ok:true, why:"الـ glutaraldehyde بيستخدم كـ fixative في الـ electron microscopy، بس غالي وبيخترق النسيج ببطء."},
+ {t:"Formalin", ok:false, why:"الـ formalin رخيص ومتاح وبيخترق بسرعة، فمش هو الموصوف بالغلو والبطء."},
+ {t:"Bouin's fluid", ok:false, why:"الـ Bouin's بيستخدم للـ renal و testicular needle biopsies."},
+ {t:"Carnoy's fixative", ok:false, why:"الـ Carnoy's للـ cytological smears و endometrial curettings."}]},
+
+{n:18, topic:"الـ Fixation", stem:"Which fixative is the best for lipids and is used for CNS tissues?", opts:[
+ {t:"Osmium tetraoxide", ok:true, why:"الـ osmium tetraoxide أفضل fixative للدهون، وبيستخدم كـ fixative للـ CNS tissues."},
+ {t:"Formalin", ok:false, why:"الـ formalin بيثبت الـ lipid في الـ frozen section، بس مش الأفضل للدهون."},
+ {t:"Glutaraldehyde", ok:false, why:"الـ glutaraldehyde للـ electron microscopy، غالي وبطيء الاختراق، مش الأفضل للدهون."},
+ {t:"Picric acid", ok:false, why:"الـ picric acid مكوّن جوه Bouin's fluid، ومش الأفضل للدهون."}]},
+
+{n:19, topic:"الـ Fixation", stem:"Bouin's fluid is the fixative used for:", opts:[
+ {t:"Renal and testicular needle biopsies", ok:true, why:"الملخص: Bouin's fluid (picric acid) بيستخدم للـ renal و testicular needle biopsies."},
+ {t:"Cytological smears and endometrial curettings", ok:false, why:"دي وظيفة Carnoy's fixative."},
+ {t:"CNS tissues and lipids", ok:false, why:"دي وظيفة osmium tetraoxide."},
+ {t:"Electron microscopy", ok:false, why:"الـ EM بيستخدم osmium tetraoxide و glutaraldehyde و formaldehyde."}]},
+
+{n:20, topic:"الـ Fixation", stem:"Carnoy's fixative is mainly used for fixation of:", opts:[
+ {t:"Cytological smears and endometrial curettings", ok:true, why:"الـ Carnoy's (alcohol) أساسًا للـ cytological smears و endometrial curettings."},
+ {t:"Renal and testicular needle biopsies", ok:false, why:"دي وظيفة Bouin's fluid."},
+ {t:"Lipids and CNS tissues", ok:false, why:"دي وظيفة osmium tetraoxide."},
+ {t:"Bone and brain in double embedding", ok:false, why:"الـ double embedding (nitrocellulose ثم paraffin) هو اللي بيستخدم لـ bone و brain، مش Carnoy's."}]}
+);
+QS.push(
+{n:21, topic:"خطوات الـ processing", stem:"In tissue processing, which step comes directly after dehydration?", opts:[
+ {t:"Clearing", ok:true, why:"ترتيب الخطوات في الملخص: fixation ثم dehydration ثم clearing ثم impregnation ثم embedding ثم section cutting ثم staining. فاللي بعد الـ dehydration هو الـ clearing."},
+ {t:"Impregnation", ok:false, why:"الـ impregnation بتيجي بعد الـ clearing، مش قبلها."},
+ {t:"Embedding", ok:false, why:"الـ embedding بعد الـ impregnation."},
+ {t:"Staining", ok:false, why:"الـ staining آخر خطوة بعد الـ section cutting."}]},
+
+{n:22, topic:"خطوات الـ processing", stem:"Dehydration is carried out by passing the tissue through a series of:", opts:[
+ {t:"Ascending grades of alcohol (70%, 80%, 95%, absolute)", ok:true, why:"الـ dehydration بيتم بتمرير النسيج في درجات تصاعدية من الكحول: 70% ثم 80% ثم 95% ثم absolute alcohol."},
+ {t:"Descending grades of alcohol (absolute down to 70%)", ok:false, why:"الترتيب في الملخص تصاعدي (ascending) مش تنازلي."},
+ {t:"Xylene followed by toluene", ok:false, why:"دي clearing agents مش dehydrating agents."},
+ {t:"Formalin followed by water", ok:false, why:"الـ formalin fixative، والماء هو اللي بنشيله في الـ dehydration."}]},
+
+{n:23, topic:"خطوات الـ processing", stem:"What happens if the tissue is placed directly in 100% alcohol?", opts:[
+ {t:"Rapid removal of water causes shrinkage", ok:true, why:"الملخص بيقول: الإزالة السريعة للماء بتسبب shrinkage للنسيج، عشان كده بنمر على درجات تصاعدية."},
+ {t:"The tissue swells because it takes up water", ok:false, why:"الكحول بيسحب الماء، فالمشكلة shrinkage مش swelling."},
+ {t:"Only the tissue becomes over-hardened", ok:false, why:"الـ over-hardening مش النتيجة المذكورة؛ المذكور هو الـ shrinkage."},
+ {t:"Nothing happens, absolute alcohol is the first step", ok:false, why:"absolute alcohol آخر درجة في السلسلة، مش أول خطوة."}]},
+
+{n:24, topic:"خطوات الـ processing", stem:"Which dehydrating agent is used for fatty tissue samples?", opts:[
+ {t:"Acetone", ok:true, why:"الملخص بيقول الـ acetone هو الـ dehydrant المستخدم لعينات الأنسجة الدهنية (fatty tissue)."},
+ {t:"Xylene", ok:false, why:"الـ xylene clearing agent، مش dehydrant."},
+ {t:"Ethyl alcohol", ok:false, why:"الـ ethyl alcohol هو الـ dehydrant الأكثر استخدامًا بشكل عام، مش المخصص للأنسجة الدهنية."},
+ {t:"Chloroform", ok:false, why:"الـ chloroform مذكور مع الـ clearing، وصعب إزالته من النسيج."}]},
+
+{n:25, topic:"خطوات الـ processing", stem:"Which of the following is a clearing agent?", opts:[
+ {t:"Xylene", ok:true, why:"الـ clearing agents في الملخص: Xylene و Toluene و Benzene."},
+ {t:"Acetone", ok:false, why:"الـ acetone dehydrating agent (وبيستخدم للأنسجة الدهنية)."},
+ {t:"Paraffin wax", ok:false, why:"الـ paraffin wax embedding medium، مش clearing agent."},
+ {t:"Ethyl alcohol", ok:false, why:"الـ ethyl alcohol dehydrant."}]},
+
+{n:26, topic:"خطوات الـ processing", stem:"The melting point of the embedding medium in the pure state should be below:", opts:[
+ {t:"65°C", ok:true, why:"الملخص بيحدد إن الـ melting point للـ embedding medium لازم يكون أقل من 65°C، عشان الحرارة متضرش الأنسجة أثناء الـ impregnation."},
+ {t:"45°C", ok:false, why:"الرقم المذكور في الملخص هو 65°C."},
+ {t:"55°C", ok:false, why:"الرقم المذكور 65°C، مش 55."},
+ {t:"75°C", ok:false, why:"ده أعلى من الحد، وممكن يضر النسيج بالحرارة."}]},
+
+{n:27, topic:"خطوات الـ processing", stem:"Double embedding, in which the tissue is first penetrated with nitrocellulose and then embedded in paraffin wax, is useful with:", opts:[
+ {t:"Bone and brain", ok:true, why:"الملخص: الـ double embedding بيفيد مع bone و brain."},
+ {t:"Liver and kidney", ok:false, why:"الـ liver و kidney أنسجة طرية (soft tissue)، والملخص بيقول الـ bone و skin و CNS بياخدوا ضعف وقت الـ impregnation."},
+ {t:"Skin and muscle", ok:false, why:"مش المذكور في الـ double embedding."},
+ {t:"Cytological smears", ok:false, why:"الـ smears بتتثبت بـ Carnoy's، ومش بتتعمل لها double embedding."}]},
+
+{n:28, topic:"الـ Microtome", stem:"The most commonly used microtome is the:", opts:[
+ {t:"Rotary microtome", ok:true, why:"الملخص بيقول الـ Rotary microtome هو الأكثر استخدامًا."},
+ {t:"Sliding microtome", ok:false, why:"الـ sliding microtome موجود، بس مش الأكثر استخدامًا."},
+ {t:"Freezing microtome", ok:false, why:"الـ freezing (cryo) microtome للعينات المجمدة (frozen samples) بس."},
+ {t:"Refrigerated microtome", ok:false, why:"الـ refrigerated microtome واحد من طريقتين للـ frozen sections، مش الأكثر استخدامًا عمومًا."}]},
+
+{n:29, topic:"الـ Microtome", stem:"The knife in the rotary microtome is:", opts:[
+ {t:"Wedge shaped", ok:true, why:"الملخص بيقول إن السكينة في الـ rotary microtome wedge shaped."},
+ {t:"Triangular", ok:false, why:"الشكل المذكور هو wedge، مش triangular."},
+ {t:"Flat", ok:false, why:"مش الشكل المذكور."},
+ {t:"Concave", ok:false, why:"مش الشكل المذكور."}]},
+
+{n:30, topic:"الـ Microtome", stem:"In the sliding microtome:", opts:[
+ {t:"The tissue block is fixed while the knife is movable", ok:true, why:"الملخص بيقول في الـ sliding microtome النسيج (block) ثابت والسكينة هي اللي بتتحرك."},
+ {t:"The knife is fixed while the tissue block moves", ok:false, why:"ده عكس المذكور في الملخص."},
+ {t:"Both the block and the knife are fixed", ok:false, why:"لو الاتنين ثابتين مفيش قطع يحصل أصلًا."},
+ {t:"The tissue is frozen and cut by gas", ok:false, why:"ده وصف الـ freezing microtome باستخدام CO2، مش الـ sliding."}]}
+);
+QS.push(
+{n:31, topic:"الـ Microtome", stem:"Microtome knives are sharpened by a process known as:", opts:[
+ {t:"Honing", ok:true, why:"الملخص بيقول إن السكاكين دي بتتسن بprocess اسمه honing."},
+ {t:"Clearing", ok:false, why:"الـ clearing خطوة في الـ tissue processing لإزالة الكحول، مش سَنّ للسكينة."},
+ {t:"Trimming", ok:false, why:"الـ trimming هو تسوية الـ block وتحديد سماكة القطع."},
+ {t:"Embedding", ok:false, why:"الـ embedding وضع النسيج في قالب مع medium بيتصلب."}]},
+
+{n:32, topic:"الـ Microtome", stem:"Mayer's glycerol albumin is used as:", opts:[
+ {t:"The most popular adhesive", ok:true, why:"الملخص بيقول إن Mayer's glycerol albumin هو أشهر adhesive (مادة لاصقة) لتركيب الشرائح."},
+ {t:"A clearing agent", ok:false, why:"الـ clearing agents هي xylene و toluene و benzene."},
+ {t:"An embedding medium", ok:false, why:"الـ embedding media زي paraffin wax و synthetic resins."},
+ {t:"A dehydrating agent", ok:false, why:"الـ dehydrants زي ethyl alcohol و acetone."}]},
+
+{n:33, topic:"الـ Microtome", stem:"During trimming of the tissue block, the section thickness adjusters are set at 15 microns; after exposing the tissue they are readjusted to:", opts:[
+ {t:"4-6 microns", ok:true, why:"الملخص بيقول: أثناء الـ trimming تظبط السماكة على 15 micron، وبعد ما تظهر الأنسجة تعيد الظبط على 4-6 micron."},
+ {t:"1-2 microns", ok:false, why:"الرقم المذكور هو 4-6 مش 1-2."},
+ {t:"10-12 microns", ok:false, why:"قريب من 15 (سماكة الـ trimming) لكن مش الرقم المطلوب للقطع النهائي."},
+ {t:"15-20 microns", ok:false, why:"15 هي سماكة الـ trimming الابتدائية، مش سماكة القطع بعد ظهور الأنسجة."}]},
+
+{n:34, topic:"الـ Staining", stem:"Acidic dyes are anionic dyes that stain mainly:", opts:[
+ {t:"Cytoplasm, muscle fibers and RBCs", ok:true, why:"الـ acidic dyes أنيونية (anionic) وبتصبغ أساسًا الـ cytoplasm و muscle fibers و RBCs."},
+ {t:"Nuclei and basophilic granules", ok:false, why:"دي بتتصبغ بالـ basic dyes (cationic) زي الـ hematoxylin."},
+ {t:"Only collagen fibers", ok:false, why:"الملخص مذكرش إنها مخصصة للكولاجين بس."},
+ {t:"Only lipids", ok:false, why:"الدهون بتتثبت بـ osmium، والـ dyes مش مخصصة للدهون هنا."}]},
+
+{n:35, topic:"الـ Staining", stem:"Hematoxylin is a basic dye that stains:", opts:[
+ {t:"Nuclei blue", ok:true, why:"الـ hematoxylin basic dye (cationic) وبيصبغ الأنوية أزرق."},
+ {t:"Cytoplasm pink", ok:false, why:"ده شغل الـ eosin، وهو acidic dye."},
+ {t:"RBCs green", ok:false, why:"مش مذكور في الملخص؛ الـ RBCs بتتصبغ بالـ acidic dyes."},
+ {t:"Muscle fibers yellow", ok:false, why:"مش مذكور في الملخص خالص."}]},
+
+{n:36, topic:"الـ Staining", stem:"Which dye stains the cytoplasm pink?", opts:[
+ {t:"Eosin", ok:true, why:"الـ eosin acidic dye وبيصبغ الـ cytoplasm وردي (pink)."},
+ {t:"Hematoxylin", ok:false, why:"الـ hematoxylin basic dye، بيصبغ الأنوية أزرق مش وردي."},
+ {t:"Osmium tetraoxide", ok:false, why:"ده fixative للدهون وCNS، مش dye للصباغة الروتينية."},
+ {t:"Picric acid", ok:false, why:"ده مكوّن في Bouin's fluid (fixative)، مش صبغة cytoplasm."}]},
+
+{n:37, topic:"الـ Staining", stem:"The first step in the staining procedure is:", opts:[
+ {t:"Deparaffinization", ok:true, why:"ترتيب خطوات الـ staining في الملخص: deparaffinization ثم hydration ثم staining ثم dehydration and clearing ثم mounting."},
+ {t:"Hydration", ok:false, why:"الـ hydration بتيجي بعد الـ deparaffinization."},
+ {t:"Staining", ok:false, why:"الـ staining بعد الـ hydration."},
+ {t:"Mounting", ok:false, why:"الـ mounting آخر خطوة."}]},
+
+{n:38, topic:"الـ Frozen sections", stem:"A disadvantage of frozen sections is that:", opts:[
+ {t:"It is not possible to maintain tissue blocks for future use", ok:true, why:"ده العيب المذكور بالحرف: مش ممكن تحتفظ بالـ tissue blocks للاستخدام في المستقبل."},
+ {t:"They cannot be stained with H&E", ok:false, why:"الـ frozen sections بتتصبغ عادي، والـ H&E هو الـ routine staining."},
+ {t:"They need the embedding medium to melt below 65°C", ok:false, why:"ده شرط خاص بالـ embedding medium في الـ paraffin method، مش عيب في الـ frozen sections."},
+ {t:"They always give thicker sections than any other method", ok:false, why:"الملخص ربط السماكة الكبيرة بالـ freezing microtome اللي بيستخدم CO2 تحديدًا، مش بكل الـ frozen sections."}]},
+
+{n:39, topic:"الـ Frozen sections", stem:"Which of the following is a disadvantage of the freezing microtome using CO2 gas?", opts:[
+ {t:"Sections cut are thick, and the CO2 gas may run out between procedures", ok:true, why:"الملخص بيذكر عيبين للطريقة دي: الشرائح بتكون سميكة (thick sections)، وإن الـ CO2 gas ممكن يخلص في النص."},
+ {t:"The tissue becomes over-exposed to heat", ok:false, why:"ده عيب بيتجنبه الـ closed type of tissue processing، مش عيب في الـ CO2 microtome."},
+ {t:"The knife must be honed before every single section", ok:false, why:"الـ honing سَنّ للسكينة بشكل عام، ومش مذكور كعيب للطريقة دي."},
+ {t:"The tissue block must be fixed while the knife moves", ok:false, why:"ده وصف الـ sliding microtome، مش عيب في الـ freezing microtome."}]},
+
+{n:40, topic:"الـ Staining", stem:"Routine staining in histopathology is done with:", opts:[
+ {t:"Haematoxylin and eosin (H&E)", ok:true, why:"الملخص بيقول إن الـ routine staining بيتعمل بـ haematoxylin و eosin (H&E)."},
+ {t:"Osmium tetraoxide and xylene", ok:false, why:"الـ osmium fixative للدهون، والـ xylene clearing agent."},
+ {t:"Carnoy's fluid and Bouin's fluid", ok:false, why:"دول compound fixatives، مش صبغات."},
+ {t:"Picric acid and formalin", ok:false, why:"دول fixatives كذلك، مش صبغات."}]}
+);
+
+/* ---------- app ---------- */
+var TOTAL = QS.length;
+var idx = 0, score = 0, answered = false, picks = [], shuffled = [];
+var app = document.getElementById('app');
+var progEl = document.getElementById('prog');
+var scoreEl = document.getElementById('score');
+var barEl = document.getElementById('barfill');
+
+function el(tag, cls, text){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined && text !== null) e.textContent = text;
+  return e;
+}
+function shuffle(a){
+  for (var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function setHeader(){
+  progEl.textContent = Math.min(idx + 1, TOTAL) + '/' + TOTAL;
+  scoreEl.textContent = score;
+  barEl.style.width = (Math.min(idx, TOTAL) / TOTAL * 100) + '%';
+}
+
+function startQuiz(){
+  idx = 0; score = 0; answered = false; picks = [];
+  shuffled = QS.map(function(q){ return shuffle(q.opts.slice()); });
+  scoreEl.textContent = '0';
+  renderQuestion();
+}
+
+function renderIntro(){
+  app.innerHTML = '';
+  var hero = el('div','hero');
+  hero.appendChild(el('h1', null, 'مراجعة الباثولوجي العملي'));
+  hero.appendChild(el('p','sub','40 سؤال اختيار من متعدد من ملخص Dr/ Ahmed Antar — الفصل التاني.'));
+  hero.appendChild(el('p','sub','كل سؤال بتختار إجابته، وعلى طول تعرف صح ولا غلط وليه، بالعربي.'));
+  var ul = el('ul');
+  ['اختيار واحد صح في كل سؤال، والاختيارات بتتخلط كل مرة.',
+   'الترتيب بيغطي الملخص من أول صفحة لآخر صفحة.',
+   'في الآخر بتشوف درجتك وكل الأسئلة اللي غلطت فيها.'].forEach(function(t){
+    ul.appendChild(el('li', null, t));
+  });
+  hero.appendChild(ul);
+  var b = el('button','btn','يلا نبدأ');
+  b.onclick = startQuiz;
+  hero.appendChild(b);
+  app.appendChild(hero);
+  progEl.textContent = '0/' + TOTAL;
+  barEl.style.width = '0%';
+}
+
+function renderQuestion(){
+  answered = false;
+  setHeader();
+  app.innerHTML = '';
+  var q = QS[idx];
+  var card = el('div','card');
+
+  var meta = el('div','qmeta');
+  meta.appendChild(el('span','tag', q.topic));
+  meta.appendChild(el('span','qnum', 'سؤال ' + (idx + 1) + ' من ' + TOTAL));
+  card.appendChild(meta);
+
+  var stem = el('div','stem', q.stem);
+  stem.setAttribute('dir','ltr');
+  card.appendChild(stem);
+
+  var opts = el('div','opts');
+  var letters = ['A','B','C','D'];
+  shuffled[idx].forEach(function(o, i){
+    var b = el('button','opt');
+    b.type = 'button';
+    b.appendChild(el('span','k', letters[i]));
+    b.appendChild(el('span','t', o.t));
+    b.onclick = function(){ pick(b, o, opts); };
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+
+  var fb = el('div',''); fb.id = 'fb';
+  card.appendChild(fb);
+  var nx = el('div',''); nx.id = 'nextwrap';
+  card.appendChild(nx);
+  app.appendChild(card);
+}
+
+function pick(btn, opt, optsBox){
+  if (answered) return;
+  answered = true;
+  var q = QS[idx];
+  var correct = null;
+  var buttons = optsBox.querySelectorAll('button');
+  for (var i = 0; i < buttons.length; i++) buttons[i].disabled = true;
+
+  for (var j = 0; j < shuffled[idx].length; j++){
+    if (shuffled[idx][j].ok) correct = shuffled[idx][j];
+  }
+
+  if (opt.ok){
+    btn.classList.add('correct');
+    score++;
+    scoreEl.textContent = score;
+  } else {
+    btn.classList.add('wrong');
+    for (var k = 0; k < buttons.length; k++){
+      var t = buttons[k].querySelector('.t').textContent;
+      if (t === correct.t) buttons[k].classList.add('correct');
+      else if (buttons[k] !== btn) buttons[k].classList.add('dim');
+    }
+  }
+
+  picks.push({
+    stem: q.stem, topic: q.topic, ok: opt.ok,
+    chosen: opt.t, chosenWhy: opt.why,
+    right: correct.t, rightWhy: correct.why
+  });
+
+  var fb = document.getElementById('fb');
+  fb.innerHTML = '';
+  var box = el('div', 'fb ' + (opt.ok ? 'ok' : 'bad'));
+  box.appendChild(el('div','verdict', opt.ok ? 'صح ✅' : 'غلط ❌'));
+
+  if (!opt.ok){
+    var p1 = el('p');
+    p1.appendChild(el('span','lbl','الإجابة الصح'));
+    var en1 = el('span','en', correct.t); en1.setAttribute('dir','ltr');
+    p1.appendChild(en1);
+    box.appendChild(p1);
+    var p2 = el('p', null, correct.why);
+    box.appendChild(p2);
+    var p3 = el('p');
+    p3.appendChild(el('span','lbl','اللي أنت اخترته'));
+    var en3 = el('span','en', opt.t); en3.setAttribute('dir','ltr');
+    p3.appendChild(en3);
+    box.appendChild(p3);
+    var p4 = el('p', null, opt.why);
+    box.appendChild(p4);
+  } else {
+    var p = el('p', null, opt.why);
+    box.appendChild(p);
+  }
+  fb.appendChild(box);
+
+  var nx = document.getElementById('nextwrap');
+  var b = el('button','btn', idx === TOTAL - 1 ? 'شوف النتيجة' : 'السؤال اللي بعده');
+  b.onclick = next;
+  nx.appendChild(b);
+  barEl.style.width = ((idx + 1) / TOTAL * 100) + '%';
+}
+
+function next(){
+  idx++;
+  if (idx >= TOTAL) renderEnd();
+  else renderQuestion();
+}
+
+function renderEnd(){
+  setHeader();
+  progEl.textContent = TOTAL + '/' + TOTAL;
+  app.innerHTML = '';
+  var card = el('div','card');
+  var box = el('div','scorebox');
+  box.appendChild(el('div','big', String(score)));
+  box.appendChild(el('div','of', 'من ' + TOTAL + ' سؤال'));
+  var pct = Math.round(score / TOTAL * 100);
+  box.appendChild(el('div','pct', pct + '% — ' + verdictText(pct)));
+  card.appendChild(box);
+  app.appendChild(card);
+
+  var wrong = picks.filter(function(p){ return !p.ok; });
+  var wrap = el('div','review');
+  if (wrong.length === 0){
+    wrap.appendChild(el('p','good','مفيش ولا غلطة. تمام كده، راجع الأرقام والخطوات قبل الامتحان وبس.'));
+  } else {
+    wrap.appendChild(el('h2', null, 'الأسئلة اللي غلطت فيها (' + wrong.length + ')'));
+    wrong.forEach(function(p){
+      var it = el('div','ritem');
+      var qd = el('div','rq', p.stem); qd.setAttribute('dir','ltr');
+      it.appendChild(qd);
+      var r1 = el('div','row');
+      r1.appendChild(el('span','lbl','إجابتك: '));
+      var y = el('span','en yours', p.chosen); y.setAttribute('dir','ltr');
+      r1.appendChild(y);
+      it.appendChild(r1);
+      var r2 = el('div','row');
+      r2.appendChild(el('span','lbl','الصح: '));
+      var r = el('span','en right', p.right); r.setAttribute('dir','ltr');
+      r2.appendChild(r);
+      it.appendChild(r2);
+      var ex = el('div','exp', p.rightWhy + ' — واللي اخترته (' + p.chosen + '): ' + p.chosenWhy);
+      it.appendChild(ex);
+      wrap.appendChild(it);
+    });
+  }
+  var rb = el('button','btn','ابدأ من جديد');
+  rb.onclick = startQuiz;
+  wrap.appendChild(rb);
+  app.appendChild(wrap);
+}
+
+function verdictText(p){
+  if (p >= 90) return 'ممتاز، جاهز للامتحان';
+  if (p >= 75) return 'كويس، راجع الغلطات وبس';
+  if (p >= 50) return 'محتاج مراجعة للجزء اللي غلطت فيه';
+  return 'راجع الملخص تاني من الأول';
+}
+
+renderIntro();
+</script>
+</body>
+</html>
